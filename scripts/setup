@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+if [ -e /opt/homebrew/opt/expat/lib/libexpat.1.dylib ]; then
+    export DYLD_LIBRARY_PATH="/opt/homebrew/opt/expat/lib${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
+fi
+if [ ! -x .venv/bin/python ]; then
+  python3.12 -m venv .venv
+fi
+.venv/bin/python -m pip install --disable-pip-version-check -r requirements.txt
+.venv/bin/python scripts/model.py
+if [ ! -f dist/index.html ]; then
+    npm ci --no-audit --no-fund
+    npm run build
+fi

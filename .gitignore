@@ -1,0 +1,12 @@
+.venv/
+models/
+data/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+node_modules/
+dist/
+*.log
+.ruff_cache/
+拾帧-Demo.zip
